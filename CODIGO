@@ -1,0 +1,114 @@
+Algoritmo CajeroAutomatico
+Definir saldo, retiro, transferencia Como Real
+Definir pin, pinIngresado, intentos Como Entero
+Definir opcion, operadora Como Entero
+Definir cuenta, celular Como Cadena
+Definir monto Como Entero
+saldo <- 1000
+pin <- 1234
+intentos <- 0
+// LOGIN
+Mientras intentos < 3 Hacer
+Escribir "Ingrese su PIN de 4 dígitos:"
+Leer pinIngresado
+Si pinIngresado = pin Entonces
+Repetir
+Escribir ""
+Escribir "********** BANCO XXXXX **********"
+Escribir "1. Consultar Saldo"
+Escribir "2. Retirar Efectivo"
+Escribir "3. Transferencias"
+Escribir "4. Recargas Celulares"
+Escribir "5. Salir"
+Escribir "Elija una opción:"
+Leer opcion
+Segun opcion Hacer
+1:
+Escribir "Saldo disponible: $", saldo
+2:
+Escribir "Ingrese el monto a retirar:"
+Leer retiro
+Si retiro <= 0 Entonces
+Escribir "Monto inválido."
+SiNo
+Si retiro > saldo Entonces
+Escribir "Saldo insuficiente."
+SiNo
+Si retiro MOD 10 = 0 Entonces
+saldo <- saldo - retiro
+Escribir "Retiro realizado correctamente."
+Escribir "Saldo actual: $", saldo
+SiNo
+Escribir "El retiro debe ser múltiplo de 10."
+FinSi
+FinSi
+FinSi
+3:
+Escribir "Ingrese el número de cuenta (10 dígitos):"
+Leer cuenta
+Si Longitud(cuenta) = 10 Entonces
+Escribir "Ingrese el monto a transferir:"
+Leer transferencia
+Si transferencia > 0 Y transferencia <= saldo Entonces
+saldo <- saldo - transferencia
+Escribir "Transferencia realizada correctamente."
+Escribir "Saldo actual: $", saldo
+SiNo
+Escribir "Saldo insuficiente o monto inválido."
+FinSi
+SiNo
+Escribir "Número de cuenta incorrecto."
+FinSi
+4:
+Escribir "Seleccione la operadora:"
+Escribir "1. Claro"
+Escribir "2. Movistar"
+Escribir "3. CNT"
+Leer operadora
+Escribir "Ingrese el número celular (10 dígitos):"
+Leer celular
+Si Longitud(celular) = 10 Entonces
+Escribir "Seleccione el monto:"
+Escribir "1. $1"
+Escribir "2. $3"
+Escribir "3. $5"
+Escribir "4. $10"
+Leer monto
+Segun monto Hacer
+1:
+monto <- 1
+2:
+monto <- 3
+3:
+monto <- 5
+4:
+monto <- 10
+De Otro Modo:
+monto <- 0
+FinSegun
+Si monto > 0 Y monto <= saldo Entonces
+saldo <- saldo - monto
+Escribir "Recarga realizada correctamente."
+Escribir "Saldo actual: $", saldo
+SiNo
+Escribir "Saldo insuficiente o monto inválido."
+FinSi
+SiNo
+Escribir "Número celular incorrecto."
+FinSi
+5:
+Escribir "Gracias por utilizar nuestro cajero."
+De Otro Modo:
+Escribir "Opción inválida."
+FinSegun
+Hasta Que opcion = 5
+intentos <- 3
+SiNo
+intentos <- intentos + 1
+Escribir "PIN incorrecto."
+Si intentos = 3 Entonces
+Escribir "Cuenta bloqueada por exceder los intentos."
+FinSi
+FinSi
+FinMientras
+FinAlgoritmo
